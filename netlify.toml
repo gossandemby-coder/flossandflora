@@ -14,6 +14,21 @@
   status = 301
   force = true
 
+# ---- HOLDING PAGE: ON ----
+# Every address shows holding.html. Delete this block (down to "HOLDING PAGE END") to bring the site back.
+[[redirects]]
+  from = "/banner.jpg"
+  to = "/banner.jpg"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/holding.html"
+  status = 200
+  force = true
+# ---- HOLDING PAGE END ----
+
 # The page generator is for editing, not for visitors.
 [[redirects]]
   from = "/tools/*"

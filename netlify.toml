@@ -1,13 +1,24 @@
 # Static site: no build step, publish the repo root.
+# The video list function lives in netlify/functions and is served at /api/videos.
 [build]
   publish = "."
   command = ""
+
+[functions]
+  directory = "netlify/functions"
 
 # Redirect www to the bare domain.
 [[redirects]]
   from = "https://www.flossandflora.com/*"
   to = "https://flossandflora.com/:splat"
   status = 301
+  force = true
+
+# The page generator is for editing, not for visitors.
+[[redirects]]
+  from = "/tools/*"
+  to = "/404"
+  status = 404
   force = true
 
 [[headers]]
